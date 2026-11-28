@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# frontend
+node_modules/
+dist/
+.output/
+.tanstack/
+
+# backend: data and generated artifacts stay local
+*.parquet
+*.duckdb
+*.duckdb.wal
+backend/pool.index
+backend/index_map.json
+__pycache__/
+.pytest_cache/
+.venv/

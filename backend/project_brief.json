@@ -1,0 +1,67 @@
+{
+  "project_id": "PRJ-MAD-INS-01",
+  "title": "Insurance Analytics & Claims Intelligence",
+  "location": "Madrid",
+  "start_date": "Next Monday",
+  "allocation": "100%",
+  "required_roles": ["Data Engineer", "Business Analyst"],
+  "team_size": 2,
+  "default_query_text": "Analítica de datos en seguros, pipelines de datos, modelado funcional y coordinación de entrega",
+  "tracker_notice": "Availability dates & % allocation simulated in Tracker for demo",
+  "mandatory_filters": {
+    "ciudad": "Madrid",
+    "sector_principal": "Seguros",
+    "roles": {"Data Engineer": "Data Engineer", "Business Analyst": "Business Analyst"}
+  },
+  "availability_scenarios": {
+    "en_banca": ["En banca"],
+    "en_banca_o_rolloff": ["En banca", "Roll-off próximo (<3 meses)"]
+  },
+  "default_availability_scenario": "en_banca",
+  "sector_rules": {
+    "principal": {"accept_project_sector": false,
+                  "description": "sector_principal = mandatory_filters.sector_principal"},
+    "principal_o_proyecto": {"accept_project_sector": true,
+                             "description": "sector_principal matches OR at least one proyectos[].cliente_sector matches"}
+  },
+  "default_sector_rule": "principal",
+  "scenarios": {
+    "A": {"sector_rule": "principal", "availability_scenario": "en_banca"},
+    "B": {"sector_rule": "principal_o_proyecto", "availability_scenario": "en_banca"},
+    "C": {"sector_rule": "principal", "availability_scenario": "en_banca_o_rolloff"}
+  },
+  "default_scenario": "A",
+  "capabilities": [
+    {"id": "data_pipelines", "label": "Data pipelines / ETL-ELT", "owner": "Data Engineer", "weight": 3,
+     "skills": ["ETL/ELT", "Airflow", "Azure Data Factory", "AWS Glue", "dbt"], "min_level": 3},
+    {"id": "distributed_processing", "label": "Distributed processing (Spark / Databricks / Delta Lake)", "owner": "Data Engineer", "weight": 2,
+     "skills": ["Spark", "Databricks", "Delta Lake"], "min_level": 3},
+    {"id": "sql_modeling", "label": "SQL & warehouse modeling", "owner": "Data Engineer", "weight": 2,
+     "skills": ["SQL", "Snowflake"], "min_level": 3},
+    {"id": "streaming", "label": "Streaming (Kafka)", "owner": "Data Engineer", "weight": 1,
+     "skills": ["Kafka"], "min_level": 3},
+    {"id": "data_certification", "label": "Certified data platform skills", "owner": "Data Engineer", "weight": 1,
+     "certifications": ["Databricks Certified Data Engineer Associate", "AWS Certified Data Analytics – Specialty", "Microsoft DP-203"]},
+    {"id": "functional_analysis", "label": "Functional analysis & requirements", "owner": "Business Analyst", "weight": 3,
+     "skills": ["Análisis funcional", "Levantamiento de requisitos", "Historias de usuario"], "min_level": 3},
+    {"id": "process_modeling", "label": "Process modeling (UML/BPMN)", "owner": "Business Analyst", "weight": 2,
+     "skills": ["UML/BPMN", "Modelado de procesos"], "min_level": 3},
+    {"id": "bi_reporting", "label": "BI reporting (Power BI)", "owner": "Business Analyst", "weight": 1,
+     "skills": ["Power BI"], "min_level": 3},
+    {"id": "ba_certification", "label": "Certified business analysis", "owner": "Business Analyst", "weight": 1,
+     "certifications": ["CBAP", "IIBA-ECBA"]},
+    {"id": "agile_delivery", "label": "Agile delivery practice (Jira / Scrum / SAFe / Kanban)", "owner": "Business Analyst", "weight": 1,
+     "skills": ["Jira"], "min_level": 3, "methodologies": ["Scrum", "SAFe", "Kanban"]},
+    {"id": "insurance_projects", "label": "Insurance client project experience", "owner": "Business Analyst", "weight": 3,
+     "project_sector": "Seguros"},
+    {"id": "claims_domain", "label": "Claims (siniestros) project experience", "owner": "Business Analyst", "weight": 2,
+     "project_sector": "Seguros", "project_name_contains": "siniestros"},
+    {"id": "confirmed_coordination", "label": "Confirmed delivery coordination (interview, leadership ≥ 3)", "owner": "Business Analyst", "weight": 2,
+     "interview_min_leadership": 3}
+  ],
+  "critical_responsibilities": {
+    "incident_prioritization": ["incidencia", "incident"],
+    "scope_prioritization": ["priorid", "prioriz", "priorit", "alcance", "scope", "backlog"],
+    "client_stakeholder": ["cliente", "client", "stakeholder", "negocio"]
+  }
+}
