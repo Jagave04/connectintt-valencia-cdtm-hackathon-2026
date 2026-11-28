@@ -125,4 +125,4 @@ This is a hackathon prototype.
 
 [Apache License 2.0](LICENSE). Third-party notices in [NOTICE](NOTICE).
 
-Built with the help of Lovable, ElevenLabs, Claude Code and Gemini.
+Built with the help of Lovable, ElevenLabs, Claude Code, Codex and Gemini.
